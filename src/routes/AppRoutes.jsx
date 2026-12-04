@@ -1,44 +1,28 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
-import { rutaInicial, useAuth } from '../features/auth/authContext'
-import { LoginPage } from '../features/auth/LoginPage'
-import { LandingHome } from '../features/landing/pages/landingHome'
-import { PanelLayout } from '../features/panel/PanelLayout'
-import { ProductosPage } from '../features/productos/ProductosPage'
-import { RutaProtegida } from './RutaProtegida'
+import { Routes, Route, Navigate } from 'react-router-dom'
+import { LandingPage } from '../features/landing/pages/LandingPage'
+import { LoginPage } from '../features/auth/pages/LoginPage'
+import { RutaProtegida } from '../features/auth/components/RutaProtegida'
+import { PanelPage } from '../features/panel/pages/PanelPage'
 
-const Inicio = () => {
-  const { puede } = useAuth()
-  return <Navigate to={rutaInicial(puede)} replace />
-}
+export const AppRoutes = () => {
+  return (
+    <Routes>
+      {/* Rutas públicas */}
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/login" element={<LoginPage />} />
 
-const Pendiente = ({ titulo }) => (
-  <>
-    <h1>{titulo}</h1>
-    <p>Módulo en construcción.</p>
-  </>
-)
-
-export const AppRoutes = () => (
-  <Routes>
-    <Route path="/login" element={<LoginPage />} />
-    <Route path="/landing" element={<LandingHome />} />
-
-    <Route element={<RutaProtegida />}>
-      <Route path="/" element={<Inicio />} />
-      <Route element={<PanelLayout />}>
-        <Route element={<RutaProtegida permiso="inventario.leer" />}>
-          <Route path="/productos" element={<ProductosPage />} />
-        </Route>
-        <Route element={<RutaProtegida permiso="ventas.leer" />}>
-          <Route path="/ventas" element={<Pendiente titulo="Ventas" />} />
-        </Route>
-        <Route element={<RutaProtegida permiso="reparaciones.leer" />}>
-          <Route path="/reparaciones" element={<Pendiente titulo="Reparaciones" />} />
-        </Route>
-        <Route path="/sin-acceso" element={<Pendiente titulo="Sin módulos asignados" />} />
+      {/* Rutas privadas (cualquier usuario activo con perfil y rol) */}
+      <Route element={<RutaProtegida />}>
+        <Route path="/panel" element={<PanelPage />} />
       </Route>
-    </Route>
 
-    <Route path="*" element={<Navigate to="/" replace />} />
-  </Routes>
-)
+      {/* Ejemplo para módulos exclusivos de un rol:
+      <Route element={<RutaProtegida rolesPermitidos={['administrador']} />}>
+        <Route path="/admin/usuarios" element={<UsuariosPage />} />
+      </Route>
+      */}
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
+}
