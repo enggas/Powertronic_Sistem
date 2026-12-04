@@ -1,0 +1,27 @@
+/* Botón "Iniciar sesión" / "Mi panel" dentro del menú */
+.nav__links a.nav__cta {
+  padding: 8px 18px;
+  font-weight: 600;
+  color: #04101a;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-radius: 10px;
+}
+.nav__links a.nav__cta:hover {
+  color: #04101a;
+  filter: brightness(1.1);
+}
+
+@media (min-width: 721px) {
+  .nav__links {
+    align-items: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav__links a.nav__cta {
+    margin: 12px 4%;
+    padding: 14px;
+    text-align: center;
+    border-top: none;
+  }
+}
